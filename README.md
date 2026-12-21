@@ -109,7 +109,7 @@ Want a snapshot or a specific build? Any [NeoForm version](https://maven.neoforg
 - [NeoForm](https://github.com/neoforged/NeoForm) (by NeoForged) describes how to decompile each Minecraft version and ships the small patches that make the output compile again.
 - [NeoFormRuntime](https://github.com/neoforged/NeoFormRuntime) runs that pipeline: download client + server, merge them, decompile with [Vineflower](https://github.com/Vineflower/vineflower), apply the patches.
 - `build.gradle` takes the result, adds the libraries listed in Mojang's version manifest, and wires up the Git branches and the run tasks.
-- `.github/workflows/bump.yml` checks NeoForged's Maven every day at 00:00 UTC. When a new release appears, it makes sure it decompiles and recompiles, creates the branch for the old version, and bumps `neoform_version` in `gradle.properties` on `latest`. Snapshots, pre-releases and release candidates are skipped.
+- `.github/workflows/bump.yml` checks NeoForged's Maven every day at 00:00 UTC. When new releases appear it takes them one at a time, oldest first: it makes sure each one decompiles and recompiles, creates the branch for the old version, and bumps `neoform_version` in `gradle.properties` on `latest`. So a release quickly followed by another (26.4, then 26.4.1) still gets its branch. Snapshots, pre-releases and release candidates are skipped.
 
 ## Credits
 
